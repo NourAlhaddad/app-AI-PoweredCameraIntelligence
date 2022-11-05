@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      VISIONAI_DATABASE: /app/data/visionai.db
+      VISIONAI_UPLOADS: /app/data/uploads
+      VISIONAI_YOLO_MODEL: yolo11n.pt
+    volumes:
+      - visionai-data:/app/data
+
+  web:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  visionai-data:
